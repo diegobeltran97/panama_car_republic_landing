@@ -1,14 +1,17 @@
 "use client";
-import { useState } from "react";
+
+import { useNewsletterSignup } from "../hooks/useNewsletterSignup";
 
 export default function Hero() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) setSubmitted(true);
-  };
+  const {
+    email,
+    setEmail,
+    message,
+    status,
+    submitted,
+    isSubmitting,
+    handleSubmit,
+  } = useNewsletterSignup("hero");
 
   return (
     <section className="bg-[#FBF6EC] pt-16">
@@ -33,13 +36,14 @@ export default function Hero() {
             {submitted ? (
               <div className="inline-block bg-[#231F20] text-white rounded-lg px-6 py-4">
                 <p className="font-bold">
-                  ¡Listo! Te avisamos en{" "}
+                  {message}{" "}
                   <span className="text-[#F5C800]">{email}</span>
                 </p>
               </div>
             ) : (
               <form
                 onSubmit={handleSubmit}
+                aria-busy={isSubmitting}
                 className="flex flex-col sm:flex-row justify-center gap-3 max-w-md mx-auto"
               >
                 <input
@@ -48,15 +52,23 @@ export default function Hero() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Tu correo electrónico"
                   required
+                  disabled={isSubmitting}
                   className="flex-1 px-4 py-2.5 rounded-md border border-[#231F20]/40 bg-white/20 text-[#231F20] placeholder-[#231F20]/50 text-sm outline-none focus:border-[#231F20] transition-colors"
                 />
                 <button
                   type="submit"
-                  className="bg-[#231F20] text-white px-5 py-2.5 rounded-md font-semibold text-sm whitespace-nowrap hover:bg-[#3a3535] transition-colors"
+                  disabled={isSubmitting}
+                  className="bg-[#231F20] text-white px-5 py-2.5 rounded-md font-semibold text-sm whitespace-nowrap hover:bg-[#3a3535] transition-colors disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  Reserva tu lugar
+                  {isSubmitting ? "Enviando..." : "Reserva tu lugar"}
                 </button>
               </form>
+            )}
+
+            {status === "error" && (
+              <p className="mt-3 text-sm font-semibold text-[#E2452F]" role="alert">
+                {message}
+              </p>
             )}
 
             <p className="mt-4 text-[#231F20]/60 text-[11px]">
@@ -70,7 +82,7 @@ export default function Hero() {
             className="mt-12 sm:mt-16 flex flex-col items-center select-none"
             aria-hidden="true"
           >
-            <div className="w-fit bg-[#2563EB] rounded-2xl px-8 sm:px-14 py-3 sm:py-5 -rotate-[8deg] sm:-translate-x-8 lg:-translate-x-20 relative z-[1]">
+            <div className="w-fit bg-[#2563EB] rounded-2xl px-8 sm:px-14 py-3 sm:py-5 -rotate-[12deg] sm:-translate-x-8 lg:-translate-x-20 relative z-[2]">
               <span
                 className="block text-white uppercase leading-none text-6xl sm:text-8xl lg:text-[9rem]"
                 style={{ fontFamily: "var(--font-archivo)" }}
@@ -78,7 +90,7 @@ export default function Hero() {
                 COMPRA
               </span>
             </div>
-            <div className="w-fit bg-[#3B3B3B] rounded-2xl px-8 sm:px-14 py-3 sm:py-5 -rotate-2 sm:translate-x-16 lg:translate-x-44 relative z-[3] -mt-8 sm:-mt-16">
+            <div className="w-fit bg-[#3B3B3B] rounded-2xl px-8 sm:px-14 py-3 sm:py-5 -rotate-[7deg] sm:translate-x-16 lg:translate-x-44 relative z-[3] -mt-6 sm:-mt-12">
               <span
                 className="block text-white uppercase leading-none text-6xl sm:text-8xl lg:text-[9rem]"
                 style={{ fontFamily: "var(--font-archivo)" }}
@@ -86,7 +98,7 @@ export default function Hero() {
                 VENDE
               </span>
             </div>
-            <div className="w-fit bg-[#E2452F] rounded-2xl px-8 sm:px-14 py-3 sm:py-5 -rotate-1 relative z-[2] -mt-8 sm:-mt-14">
+            <div className="w-fit bg-[#E2452F] rounded-2xl px-8 sm:px-14 py-3 sm:py-5 -rotate-[4deg] sm:-translate-x-4 lg:-translate-x-10 relative z-[1] -mt-4 sm:-mt-6">
               <span
                 className="block text-white uppercase leading-none text-6xl sm:text-8xl lg:text-[9rem]"
                 style={{ fontFamily: "var(--font-archivo)" }}

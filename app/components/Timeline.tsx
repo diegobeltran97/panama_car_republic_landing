@@ -1,12 +1,15 @@
-const accent = "#CAA34B";
+import Reveal from "./Reveal";
+
+const gold = "#CAA34B";
+const ink = "#231F20";
 
 function RocketIcon() {
   return (
     <svg
-      className="w-7 h-7"
+      className="w-7 h-7 text-[#231F20]"
       viewBox="0 0 24 24"
       fill="none"
-      stroke={accent}
+      stroke="currentColor"
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -22,10 +25,10 @@ function RocketIcon() {
 function CalendarIcon() {
   return (
     <svg
-      className="w-7 h-7"
+      className="w-7 h-7 text-[#231F20]"
       viewBox="0 0 24 24"
       fill="none"
-      stroke={accent}
+      stroke="currentColor"
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -40,10 +43,10 @@ function CalendarIcon() {
 function LightbulbIcon() {
   return (
     <svg
-      className="w-7 h-7"
+      className="w-7 h-7 text-[#231F20]"
       viewBox="0 0 24 24"
       fill="none"
-      stroke={accent}
+      stroke="currentColor"
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -58,16 +61,18 @@ function LightbulbIcon() {
 function ToolsIcon() {
   return (
     <svg
-      className="w-7 h-7"
+      className="w-7 h-7 text-[#231F20]"
       viewBox="0 0 24 24"
       fill="none"
-      stroke={accent}
+      stroke="currentColor"
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
+      {/* Wrench */}
       <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-      <path d="m8 16 2 2" />
+      {/* Hammer crossing the wrench */}
+      <path d="M17.5 15 22 19.5a1.5 1.5 0 0 1-2 2.2L15.5 17" />
     </svg>
   );
 }
@@ -75,54 +80,55 @@ function ToolsIcon() {
 function FlagIcon() {
   return (
     <svg
-      className="w-7 h-7"
+      className="w-7 h-7 text-[#231F20]"
       viewBox="0 0 24 24"
       fill="none"
-      stroke={accent}
+      stroke="currentColor"
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-      <line x1="4" y1="22" x2="4" y2="15" />
+      {/* Solid triangular pennant */}
+      <path d="M6 4h13l-3 4 3 4H6" fill="currentColor" stroke="none" />
+      <line x1="6" y1="2" x2="6" y2="22" />
     </svg>
   );
 }
 
-const events = [
+const milestones = [
   {
-    year: "2020",
-    title: "LOS INICIOS",
+    date: "JUNIO–AGOSTO",
+    title: "INVENTARIO",
     description:
-      "Panama Car Republic nació como una página de Instagram para conectar a los amantes de los carros en Panamá. Lo que comenzó como un blog se convirtió en una comunidad apasionada.",
+      "Estamos construyendo la infraestructura que va a soportar miles de publicaciones, desde el registro hasta los primeros inventarios cargados.",
     icon: RocketIcon,
   },
   {
-    year: "2021",
-    title: "POR FIN EN LAS CALLES",
+    date: "AGOSTO",
+    title: "MARKETPLACE",
     description:
-      "Empezamos a asistir a eventos automotrices y a conocer en persona a la comunidad que habíamos formado online. Confirmamos que íbamos por buen camino.",
+      "El corazón de PCR. El espacio donde particulares y empresas van a conectar para comprar y vender.",
     icon: CalendarIcon,
   },
   {
-    year: "2024",
-    title: "NACE EL MARKETPLACE",
+    date: "AGO–SEP",
+    title: "PÁGINAS PÚBLICAS",
     description:
-      "Nos dimos cuenta de que la comunidad necesitaba un lugar seguro y organizado para comprar y vender carros y piezas. Así nació la visión del marketplace.",
+      "Las páginas que el público va a ver, listados, perfiles y todo lo que hace que PCR se sienta como un verdadero marketplace.",
     icon: LightbulbIcon,
   },
   {
-    year: "2025",
-    title: "RECONSTRUCCIÓN",
+    date: "PRÓXIMAMENTE",
+    title: "MÁS HERRAMIENTAS EN CAMINO",
     description:
-      "Tras el primer prototipo, decidimos reconstruir todo desde cero para ofrecer mejor tecnología, experiencia y seguridad a nuestra comunidad.",
+      "Paneles pensados para empresas y particulares, carga rápida de inventario y comunicación directa para que publicar en PCR sea más simple que nunca.",
     icon: ToolsIcon,
   },
   {
-    year: "2026",
+    date: "2026",
     title: "LANZAMIENTO",
     description:
-      "El marketplace que la comunidad automotriz de Panamá ha estado esperando está por llegar.",
+      "El marketplace que la comunidad automotriz de Panamá estaba esperando está a punto de llegar. Tú puedes ser parte desde el primer día.",
     icon: FlagIcon,
   },
 ];
@@ -133,69 +139,74 @@ export default function Timeline() {
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-12 lg:gap-16 items-start">
           {/* Left column — intro */}
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-[#231F20]/50 mb-4">
-              Historia
+          <Reveal>
+            <p
+              className="text-xs font-bold tracking-wide text-[#231F20] mb-4"
+              style={{ fontFamily: "var(--font-barlow-condensed)" }}
+            >
+              Roadmap
             </p>
             <h2
-              className="text-3xl sm:text-4xl lg:text-[2.75rem] uppercase tracking-tight text-[#231F20] leading-[1.05] mb-5"
+              className="text-4xl sm:text-5xl lg:text-[3.25rem] uppercase tracking-tight text-[#231F20] leading-[0.95] mb-5"
               style={{ fontFamily: "var(--font-archivo)" }}
             >
-              Desde la idea hasta el lanzamiento
+              Lo que viene
             </h2>
-            <p className="text-[#231F20]/70 text-sm sm:text-base leading-relaxed mb-10 max-w-md">
-              Nuestra travesía comenzó con una visión clara: crear un espacio
-              donde los amantes de los automóviles pudieran conectarse. Desde la
-              concepción de la idea hasta su realización, cada paso ha sido un
-              esfuerzo conjunto.
+            <p className="text-[#231F20]/70 text-sm sm:text-base leading-relaxed max-w-md">
+              Estamos construyendo el Marketplace de autos que Panamá necesita.
+              Este es el camino hacia el lanzamiento.
             </p>
-
-            {/* Image placeholder — replace src when asset is ready */}
-          </div>
+          </Reveal>
 
           {/* Right column — timeline */}
           <div className="relative">
             <div
-              className="absolute left-[7px] top-2 bottom-2 w-px bg-[#231F20]/20"
+              className="absolute left-[5px] top-2 bottom-2 w-px bg-[#231F20]/70"
               aria-hidden
             />
 
-            <div className="flex flex-col gap-12 sm:gap-14">
-              {events.map((event) => {
-                const Icon = event.icon;
+            <div className="flex flex-col gap-12 sm:gap-16">
+              {milestones.map((milestone) => {
+                const Icon = milestone.icon;
                 return (
-                  <div key={event.year} className="flex gap-6 sm:gap-8">
-                    <div className="relative flex-shrink-0 pt-1">
+                  <Reveal
+                    key={milestone.title}
+                    className="flex gap-8 sm:gap-10"
+                  >
+                    <div className="relative flex-shrink-0 pt-1.5">
                       <div
-                        className="w-3.5 h-3.5 rounded-full z-10 relative"
-                        style={{ backgroundColor: accent }}
+                        className="w-2.5 h-2.5 rounded-full z-10 relative"
+                        style={{ backgroundColor: gold }}
                       />
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <div className="mb-2">
+                      <div className="mb-3">
                         <Icon />
                       </div>
                       <p
-                        className="text-4xl sm:text-5xl leading-none mb-2"
+                        className="text-3xl sm:text-4xl leading-none mb-2 uppercase"
                         style={{
-                          fontFamily: "var(--font-archivo)",
-                          color: accent,
+                          fontFamily: "var(--font-archivo) ",
+                          color: ink,
                         }}
                       >
-                        {event.year}
+                        {milestone.date}
                       </p>
                       <h3
-                        className="text-sm sm:text-base uppercase tracking-wide text-[#231F20] mb-2"
-                        style={{ fontFamily: "var(--font-archivo)" }}
+                        className="text-sm sm:text-base uppercase tracking-wide mb-3"
+                        style={{
+                          fontFamily: "var(--font-archivo)",
+                          color: gold,
+                        }}
                       >
-                        {event.title}
+                        {milestone.title}
                       </h3>
                       <p className="text-[#231F20]/70 text-sm leading-relaxed max-w-lg">
-                        {event.description}
+                        {milestone.description}
                       </p>
                     </div>
-                  </div>
+                  </Reveal>
                 );
               })}
             </div>

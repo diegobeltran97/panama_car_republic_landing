@@ -1,14 +1,17 @@
 "use client";
-import { useState } from "react";
+
+import { useNewsletterSignup } from "../hooks/useNewsletterSignup";
 
 export default function CTA() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) setSubmitted(true);
-  };
+  const {
+    email,
+    setEmail,
+    message,
+    status,
+    submitted,
+    isSubmitting,
+    handleSubmit,
+  } = useNewsletterSignup("cta");
 
   return (
     <section
@@ -30,13 +33,13 @@ export default function CTA() {
         {submitted ? (
           <div className="bg-[#231F20] text-white rounded-xl px-6 py-5 inline-block mb-4">
             <p className="font-bold text-base sm:text-lg">
-              ¡Listo! Te avisamos en{" "}
-              <span className="text-[#F5C800]">{email}</span>
+              {message} <span className="text-[#F5C800]">{email}</span>
             </p>
           </div>
         ) : (
           <form
             onSubmit={handleSubmit}
+            aria-busy={isSubmitting}
             className="flex flex-col sm:flex-row gap-3 justify-center max-w-lg mx-auto mb-4"
           >
             <input
@@ -45,15 +48,23 @@ export default function CTA() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Tu correo electrónico"
               required
+              disabled={isSubmitting}
               className="flex-1 px-5 py-3.5 rounded-xl border border-[#231F20]/10 bg-[#E8E8E8] text-[#231F20] placeholder-[#231F20]/40 text-sm outline-none focus:ring-2 focus:ring-[#231F20]/15"
             />
             <button
               type="submit"
-              className="bg-[#231F20] text-white px-6 py-3.5 rounded-xl font-bold text-sm whitespace-nowrap hover:bg-[#3a3535] transition-colors"
+              disabled={isSubmitting}
+              className="bg-[#231F20] text-white px-6 py-3.5 rounded-xl font-bold text-sm whitespace-nowrap hover:bg-[#3a3535] transition-colors disabled:cursor-not-allowed disabled:opacity-70"
             >
-              Reserva tu lugar
+              {isSubmitting ? "Enviando..." : "Reserva tu lugar"}
             </button>
           </form>
+        )}
+
+        {status === "error" && (
+          <p className="mb-4 text-sm font-semibold text-[#E2452F]" role="alert">
+            {message}
+          </p>
         )}
 
         <p className="text-[#231F20]/60 text-xs max-w-md mx-auto">

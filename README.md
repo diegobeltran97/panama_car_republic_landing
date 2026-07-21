@@ -2,6 +2,12 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Create `.env.local` and add your Buttondown API key:
+
+```bash
+BUTTONDOWN_API_KEY=your_buttondown_api_key
+```
+
 First, run the development server:
 
 ```bash
