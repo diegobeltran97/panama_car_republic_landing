@@ -64,6 +64,11 @@ export function useNewsletterSignup(source: NewsletterSource) {
       setMessage(
         data.message ?? "Listo. Revisa tu correo para confirmar tu suscripcion."
       );
+
+      window.fbq?.("track", "Lead", {
+        content_name: "Lista de espera PCR",
+        content_category: "waitlist_signup",
+      });
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : DEFAULT_ERROR);
