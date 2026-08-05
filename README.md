@@ -2,11 +2,14 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-Create `.env.local` and add your Buttondown API key:
+Create `.env.local` and add the following:
 
 ```bash
 BUTTONDOWN_API_KEY=your_buttondown_api_key
+NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 ```
+
+`NEXT_PUBLIC_GA_MEASUREMENT_ID` is the Google Analytics 4 Measurement ID. It's optional — the Google Analytics tag only renders when it's set, so local/preview environments without it won't send analytics events.
 
 First, run the development server:
 
