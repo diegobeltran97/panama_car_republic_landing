@@ -67,10 +67,26 @@ function LockIcon() {
 }
 
 const socials = [
-  { icon: <FacebookIcon />, label: "Facebook" },
-  { icon: <InstagramIcon />, label: "Instagram" },
-  { icon: <TikTokIcon />, label: "TikTok" },
-  { icon: <YouTubeIcon />, label: "YouTube" },
+  {
+    icon: <FacebookIcon />,
+    label: "Facebook",
+    href: "https://www.facebook.com/panamacarrepublic/",
+  },
+  {
+    icon: <InstagramIcon />,
+    label: "Instagram",
+    href: "https://www.instagram.com/panamacarrepublic/?hl=en",
+  },
+  {
+    icon: <TikTokIcon />,
+    label: "TikTok",
+    href: "https://www.tiktok.com/@panamacarrepublic",
+  },
+  {
+    icon: <YouTubeIcon />,
+    label: "YouTube",
+    href: "https://www.youtube.com/@panamacarrepublic8979",
+  },
 ];
 
 export default function Footer() {
@@ -101,10 +117,12 @@ export default function Footer() {
           </a>
 
           <div className="flex gap-4 text-white">
-            {socials.map(({ icon, label }) => (
+            {socials.map(({ icon, label, href }) => (
               <a
                 key={label}
-                href="#"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={label}
                 className="hover:text-white/70 transition-colors"
               >
