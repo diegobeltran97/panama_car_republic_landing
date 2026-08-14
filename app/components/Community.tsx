@@ -31,10 +31,26 @@ function MetaIcon() {
 }
 
 const socials = [
-  { icon: <YouTubeIcon />, label: "YouTube" },
-  { icon: <InstagramIcon />, label: "Instagram" },
-  { icon: <TikTokIcon />, label: "TikTok" },
-  { icon: <MetaIcon />, label: "Meta" },
+  {
+    icon: <YouTubeIcon />,
+    label: "YouTube",
+    href: "https://www.youtube.com/@panamacarrepublic8979",
+  },
+  {
+    icon: <InstagramIcon />,
+    label: "Instagram",
+    href: "https://www.instagram.com/panamacarrepublic/?hl=en",
+  },
+  {
+    icon: <TikTokIcon />,
+    label: "TikTok",
+    href: "https://www.tiktok.com/@panamacarrepublic",
+  },
+  {
+    icon: <MetaIcon />,
+    label: "Meta",
+    href: "https://www.facebook.com/panamacarrepublic/",
+  },
 ];
 
 export default function Community() {
@@ -59,7 +75,9 @@ export default function Community() {
             {socials.map((s) => (
               <a
                 key={s.label}
-                href="#"
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={s.label}
                 className="w-11 h-11 rounded-lg bg-[#7C7C7C] flex items-center justify-center text-white hover:bg-[#231F20] transition-colors"
               >
