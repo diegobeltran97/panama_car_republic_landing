@@ -17,7 +17,7 @@ export default function Hero() {
     <section className="bg-[#FBF6EC] pt-16">
       <div className="px-4 sm:px-8 pt-4 pb-10">
         {/* Yellow card */}
-        <div className="max-w-6xl mx-auto bg-[#FFD666] rounded-3xl px-5 sm:px-12 pt-12 sm:pt-16 pb-14 overflow-hidden">
+        <div className="max-w-7xl mx-auto bg-[#FFD666] rounded-3xl px-5 sm:px-12 pt-12 sm:pt-16 pb-14 overflow-hidden">
           {/* Centered copy */}
           <div className="text-center max-w-4xl mx-auto">
             <div className="inline-block bg-[#7968C0] text-white text-xs font-semibold px-4 py-1.5 rounded-full mb-6">
