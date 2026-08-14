@@ -72,7 +72,7 @@ export default function Team() {
 
   return (
     <section id="team" className="bg-[#F9F5ED] py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <p className="text-xs font-semibold text-[#3A2D1C] mb-3">Pasión</p>
         <h2
