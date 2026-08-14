@@ -65,7 +65,7 @@ export default function WhyFirst() {
   return (
     <section id="why" className="bg-[#A99BD5] py-2">
       <div className="px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto bg-[#A99BD5] rounded-[2rem] px-8 sm:px-12 lg:px-16 py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto bg-[#A99BD5] rounded-[2rem] px-5 sm:px-12 lg:px-16 py-16 sm:py-20">
           {/* Eyebrow */}
           <p className="text-xs font-semibold text-[#231F20] mb-4">Vende</p>
 
