@@ -76,7 +76,7 @@ const socials = [
 export default function Footer() {
   return (
     <footer className="bg-[#6C6F71] text-white">
-      <div className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 pt-12 sm:pt-16 pb-8">
         {/* Top-left — logo + contact */}
         <div className="mb-10 sm:mb-14">
           <Image

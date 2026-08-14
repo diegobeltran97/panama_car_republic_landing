@@ -40,7 +40,7 @@ const socials = [
 export default function Community() {
   return (
     <section id="community" className="bg-[#F4ECDB] py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
         {/* Top row: heading + social icons */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-8">
           <div>

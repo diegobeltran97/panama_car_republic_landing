@@ -16,7 +16,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-[#FBF6EC] text-[#231F20] shadow-[0_1px_0_rgba(35,31,32,0.12)]">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-6">
+      <div className="mx-auto flex h-20 items-center justify-between px-5 sm:px-16">
         <Link
           href="/"
           aria-label="Panama Car Republic Marketplace"

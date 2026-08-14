@@ -40,7 +40,7 @@ export default function About() {
 
   return (
     <section id="about" className="bg-[#FBF6EC] py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
         {/* Heading + intro */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <h2

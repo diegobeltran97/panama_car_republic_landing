@@ -18,7 +18,7 @@ export default function CTA() {
       id="cta"
       className="bg-[#F2F2F2] pt-20 sm:pt-24 pb-0 overflow-hidden"
     >
-      <div className="max-w-3xl mx-auto px-6 text-center">
+      <div className="max-w-3xl mx-auto px-5 sm:px-6 text-center">
         <p className="text-[#231F20] text-sm sm:text-base mb-6">
           Reserva tu lugar ahora y sé el primero en entrar cuando lancemos.
         </p>
